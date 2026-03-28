@@ -1,0 +1,63 @@
+.admin-layout{
+  display:flex;
+  height:100vh;
+}
+
+/* Sidebar */
+
+.sidebar{
+  width:220px;
+  background:#1e293b;
+  color:white;
+  padding:20px;
+}
+
+.logo{
+  margin-bottom:30px;
+}
+
+.sidebar ul{
+  list-style:none;
+  padding:0;
+}
+
+.sidebar li{
+  margin:15px 0;
+}
+
+.sidebar a{
+  color:white;
+  text-decoration:none;
+}
+
+.logout-btn{
+  background:#ef4444;
+  border:none;
+  padding:8px 12px;
+  color:white;
+  cursor:pointer;
+}
+
+/* Main */
+
+.admin-main{
+  flex:1;
+  padding:30px;
+  background:#f1f5f9;
+}
+
+/* Cards */
+
+.dashboard-cards{
+  display:flex;
+  gap:20px;
+  margin-top:20px;
+}
+
+.card{
+  background:white;
+  padding:20px;
+  border-radius:8px;
+  width:180px;
+  text-align:center;
+}

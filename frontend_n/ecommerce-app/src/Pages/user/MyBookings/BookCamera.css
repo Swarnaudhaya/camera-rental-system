@@ -1,0 +1,66 @@
+.book-camera-container {
+  height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: 'Arial', sans-serif;
+  color: #333;
+  background:linear-gradient(135deg,#021c34,#053e73);
+}
+
+.book-camera-container h2 {
+  margin-top: 200px;
+  font-size: 2rem;
+  margin-bottom: 20px;
+  color: #0b2545;
+}
+
+.book-camera-container form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: #f5f5f5;
+  padding: 30px 40px;
+  border-radius: 20px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  width: 300px;
+}
+
+.book-camera-container label {
+  font-weight: bold;
+  margin-bottom: 10px;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.book-camera-container input[type="date"] {
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  margin-top: 5px;
+  width: 100%;
+}
+
+.book-camera-container button {
+  margin-top: 20px;
+  padding: 12px 20px;
+  background-color: #0b2545;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.3s ease;
+  width: 100%;
+}
+
+.book-camera-container button:hover {
+  background-color: #162f6f;
+}
+
+.book-camera-container button:disabled {
+  background-color: #999;
+  cursor: not-allowed;
+}

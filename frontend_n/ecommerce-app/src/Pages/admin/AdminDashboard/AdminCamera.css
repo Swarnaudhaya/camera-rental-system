@@ -1,0 +1,107 @@
+.admin-container {
+  max-width: 1000px;
+  margin: 50px auto;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+}
+
+h2 {
+  text-align: center;
+  color: #162447;
+  margin-bottom: 30px;
+}
+
+/* Camera Form */
+.camera-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 40px;
+  justify-content: center;
+}
+
+.camera-form input,
+.camera-form button {
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+}
+
+.camera-form input[type="file"] {
+  border: none;
+}
+
+.camera-form button {
+  background-color: #1f4068;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.camera-form button:hover {
+  background-color: #162447;
+}
+
+/* Camera Grid */
+.camera-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.camera-card {
+  background-color: #f2f2f2;
+  padding: 15px;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.camera-card img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+
+.camera-card h3 {
+  margin: 5px 0;
+  color: #162447;
+}
+
+.camera-card p {
+  margin: 2px 0;
+  color: #333;
+}
+
+.camera-card button {
+  margin: 8px 5px 0 5px;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+/* Edit Button */
+.camera-card button:first-of-type {
+  background-color: #1f4068;
+  color: white;
+}
+
+.camera-card button:first-of-type:hover {
+  background-color: #162447;
+}
+
+/* Delete Button */
+.camera-card button:last-of-type {
+  background-color: #ff4d4d;
+  color: white;
+}
+
+.camera-card button:last-of-type:hover {
+  background-color: #cc0000;
+}

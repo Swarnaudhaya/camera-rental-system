@@ -1,0 +1,50 @@
+.register-page{
+    height:100vh;
+    width:100%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#021c34,#053e73);
+}
+
+.register-box{
+    width:300px;
+    padding: 60px;
+    border-radius:16px !important;
+    text-align:center;
+    background:white;
+    box-shadow:0 12px 30px rgba(0,0,0,0.2);
+}
+
+.brand{
+    font-size:20px;
+    font-weight:700;
+    color:#1976d2;
+    margin-bottom:8px;
+}
+
+.register-title{
+    font-weight:600 !important;
+    margin-bottom:5px !important;
+}
+
+.register-subtitle{
+    color:gray;
+    margin-bottom:20px !important;
+}
+
+.register-form{
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+}
+
+.register-btn{
+    padding:10px !important;
+    font-size:14px !important;
+}
+
+.login-text{
+    margin-top:8px;
+    color:#555;
+}

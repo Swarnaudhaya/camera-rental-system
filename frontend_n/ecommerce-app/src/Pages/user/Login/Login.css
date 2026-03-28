@@ -1,0 +1,48 @@
+.login-page{
+    height:100vh;
+    width:100%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#021c34,#053e73);
+}
+
+.login-box{
+    width:300px;              /* reduced width */
+    padding: 60px;
+    border-radius:16px !important;
+    text-align:center;
+}
+
+.brand{
+    font-size:20px;
+    font-weight:700;
+    color:#1976d2;
+    margin-bottom:8px;
+}
+
+.login-title{
+    font-weight:600 !important;
+    margin-bottom:5px !important;
+}
+
+.login-subtitle{
+    color:gray;
+    margin-bottom: 20px !important;
+}
+
+.login-form{
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+}
+
+.login-btn{
+    padding:10px !important;
+    font-size:14px !important;
+}
+
+.register-text{
+    margin-top:8px;
+    color:#555;
+}
