@@ -11,9 +11,9 @@ import Menu from '@mui/material/Menu';
 import MenuIcon from '@mui/icons-material/Menu';
 import SearchIcon from '@mui/icons-material/Search';
 import CameraIcon from '@mui/icons-material/Camera';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useLocation } from 'react-router-dom';
 
-/* SEARCH */
+/* SEARCH STYLES */
 const Search = styled('div')(({ theme }) => ({
   position: 'relative',
   borderRadius: "10px",
@@ -27,7 +27,7 @@ const Search = styled('div')(({ theme }) => ({
   marginLeft: theme.spacing(3),
 }));
 
-const SearchIconWrapper = styled('div')(({ theme }) => ({
+const SearchIconWrapper = styled('div')(() => ({
   position: 'absolute',
   top: 0,
   bottom: 0,
@@ -39,10 +39,10 @@ const SearchIconWrapper = styled('div')(({ theme }) => ({
   pointerEvents: 'none',
 }));
 
-const StyledInputBase = styled(InputBase)(({ theme }) => ({
+const StyledInputBase = styled(InputBase)(() => ({
   color: 'white',
   '& .MuiInputBase-input': {
-    padding: '10px 10px 10px 40px', // 👈 matches icon width
+    padding: '10px 10px 10px 40px',
     width: '20ch',
   },
 }));
@@ -53,7 +53,17 @@ export default function Navbar() {
   const [scrolled, setScrolled] = React.useState(false);
 
   const navigate = useNavigate();
+  const location = useLocation();
+
   const open = Boolean(anchorEl);
+
+  /* ✅ SHOW SEARCH ON REQUIRED PAGES */
+  const showSearch =
+    location.pathname === "/" ||
+    location.pathname === "/cameras" ||
+    location.pathname === "/mybooking";
+
+
 
   /* SCROLL EFFECT */
   React.useEffect(() => {
@@ -67,16 +77,22 @@ export default function Navbar() {
   const handleMenuOpen = (event) => setAnchorEl(event.currentTarget);
   const handleMenuClose = () => setAnchorEl(null);
 
+  /* ✅ SMART SEARCH HANDLER */
   const handleSearch = (e) => {
-    if (e.key === "Enter") {
+  if (e.key === "Enter") {
+    if (location.pathname === "/mybooking") {
+      navigate(`/mybooking?search=${search}`);
+    } else {
       navigate(`/cameras?search=${search}`);
-      handleMenuClose();
     }
-  };
+
+    setSearch(""); // ✅ clear input
+    handleMenuClose();
+  }
+};
 
   return (
     <Box sx={{ flexGrow: 1 }}>
-
       <AppBar
         position="fixed"
         sx={{
@@ -110,19 +126,25 @@ export default function Navbar() {
             LensLease
           </Typography>
 
-          {/* SEARCH */}
-          <Search sx={{ display: { xs: 'none', sm: 'block' } }}>
-            <SearchIconWrapper>
-              <SearchIcon />
-            </SearchIconWrapper>
+          {/* ✅ SEARCH BAR */}
+          {showSearch && (
+            <Search sx={{ display: { xs: 'none', sm: 'block' } }}>
+              <SearchIconWrapper>
+                <SearchIcon />
+              </SearchIconWrapper>
 
-            <StyledInputBase
-              placeholder="Search cameras..."
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              onKeyDown={handleSearch}
-            />
-          </Search>
+              <StyledInputBase
+                placeholder={
+                  location.pathname === "/mybooking"
+                    ? "Search booked cameras..."
+                    : "Search cameras..."
+                }
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                onKeyDown={handleSearch}
+              />
+            </Search>
+          )}
 
           <Box sx={{ flexGrow: 1 }} />
 
@@ -146,18 +168,13 @@ export default function Navbar() {
       </AppBar>
 
       {/* MOBILE DROPDOWN */}
-      <Menu
-        anchorEl={anchorEl}
-        open={open}
-        onClose={handleMenuClose}
-      >
+      <Menu anchorEl={anchorEl} open={open} onClose={handleMenuClose}>
         <MenuItem component={Link} to="/" onClick={handleMenuClose}>Home</MenuItem>
         <MenuItem component={Link} to="/cameras" onClick={handleMenuClose}>Camera</MenuItem>
         <MenuItem component={Link} to="/mybooking" onClick={handleMenuClose}>My Bookings</MenuItem>
         <MenuItem component={Link} to="/login" onClick={handleMenuClose}>Login</MenuItem>
         <MenuItem component={Link} to="/admin-login" onClick={handleMenuClose}>Admin</MenuItem>
       </Menu>
-
     </Box>
   );
 }

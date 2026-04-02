@@ -62,9 +62,7 @@ function Home() {
             position: "absolute",
             width: "100%",
             height: "100%",
-            objectFit: "cover",
-           
-          
+            objectFit: "cover",   
           }}
         >
           <source src="/videos/backgroundvideo.mp4" type="video/mp4" />
@@ -307,7 +305,7 @@ function Home() {
             </Typography>
             <Typography>Email: support@lenslease.com</Typography>
             <Typography>Phone: +91 9876543210</Typography>
-            <Typography>Location: Madurai, India</Typography>
+            <Typography>Location: Kanyakumari, India</Typography>
           </Grid>
 
         </Grid>

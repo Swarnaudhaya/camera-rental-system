@@ -53,7 +53,7 @@ function CameraDetails() {
 
           <p>
             <strong>Price:</strong> ₹
-            {camera.pricePerDay || camera.pricePerday} / day
+            {camera.pricePerDay ?? camera.pricePerday}
           </p>
 
           <button

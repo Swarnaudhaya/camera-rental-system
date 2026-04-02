@@ -4,7 +4,6 @@ import "./CameraList.css";
 import { Link, useLocation } from "react-router-dom";
 
 function CameraList() {
-
   const [cameras, setCameras] = useState([]);
 
   const location = useLocation();
@@ -25,43 +24,35 @@ function CameraList() {
   }, []);
 
   const filteredCameras = cameras.filter(
-  (cam) =>
-    cam.available === true &&
-    (cam.name.toLowerCase().includes(search.toLowerCase()) ||
-      cam.brand.toLowerCase().includes(search.toLowerCase()))
-);
+    (cam) =>
+      cam.available === true &&
+      (cam.name.toLowerCase().includes(search.toLowerCase()) ||
+        cam.brand.toLowerCase().includes(search.toLowerCase()))
+  );
 
   return (
-    <div className="camera-container">
+    /* FULL PAGE BACKGROUND */
+    <div className="camera-page">
 
-      <h2>Available Cameras</h2>
+      <div className="camera-container">
+        <h2>Available Cameras</h2>
+        <div className="camera-grid">
+          {filteredCameras.length === 0 ? (
+            <p>No cameras found</p>
+          ) : (
+            filteredCameras.map((cam) => (
+              <div className="camera-card" key={cam._id}>
+                <Link to={`/camera/${cam._id}`}>
+                  <img src={cam.image} alt={cam.name} />
+                </Link>
 
-      <div className="camera-grid">
-
-        {filteredCameras.length === 0 ? (
-          <p>No cameras found</p>
-        ) : (
-          filteredCameras.map((cam) => (
-
-            <div className="camera-card" key={cam._id}>
-
-              <Link to={`/camera/${cam._id}`}>
-                <img src={cam.image} alt={cam.name} />
-              </Link>
-
-              <h3>{cam.name}</h3>
-
-              <p>Brand: {cam.brand}</p>
-
-              <p>Price: ₹{cam.pricePerday} / day</p>
-
-           
-
-            </div>
-
-          ))
-        )}
-
+                <h3>{cam.name}</h3>
+                <p>Brand: {cam.brand}</p>
+                <p>Price: ₹{cam.pricePerday} / day</p>
+              </div>
+            ))
+          )}
+        </div>
       </div>
 
     </div>

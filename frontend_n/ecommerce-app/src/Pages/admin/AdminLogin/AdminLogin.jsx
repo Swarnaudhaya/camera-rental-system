@@ -1,12 +1,19 @@
-import React, { useState } from 'react';
-import "./AdminLogin.css";
-import { useNavigate } from 'react-router-dom';
+import React, { useState } from "react";
+import {
+  Box,
+  TextField,
+  Button,
+  Typography,
+  Paper
+} from "@mui/material";
+import { useNavigate } from "react-router-dom";
 import axios from "axios";
 
 function AdminLogin() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
+
   const navigate = useNavigate();
 
   const handleClick = async (e) => {
@@ -16,12 +23,11 @@ function AdminLogin() {
     try {
       const res = await axios.post(
         "http://localhost:5000/api/auth/login",
-        { email, password },
-        { headers: { "Content-Type": "application/json" } }
+        { email, password }
       );
 
       const { role, token, message } = res.data;
-      
+
       localStorage.setItem("token", token);
       localStorage.setItem("role", role);
 
@@ -40,30 +46,63 @@ function AdminLogin() {
   };
 
   return (
-    <div className="login-page">
-      <div className="login-card">
-        <h2>Admin Login</h2>
-        <form onSubmit={handleClick}>
-          <input
+    <Box
+      sx={{
+        height: "100vh",
+        background: "linear-gradient(135deg, #0b2545, #1b3a70)",
+        display: "flex",
+        justifyContent: "center",
+        alignItems: "center"
+      }}
+    >
+      <Paper
+        elevation={6}
+        sx={{
+          width: 300, 
+          p: 6,
+          borderRadius: 3,
+          textAlign: "center"
+        }}
+      >
+        <Typography variant="h6" mb={2} fontWeight="bold">
+          Admin Login
+        </Typography>
+
+        <Box component="form" onSubmit={handleClick}>
+          <TextField
+            fullWidth
+            size="small"
             type="email"
-            placeholder="Enter your Email"
+            label="Email"
+            margin="normal"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             required
           />
-          <input
+
+          <TextField
+            fullWidth
+            size="small"
             type="password"
-            placeholder="Enter your Password"
+            label="Password"
+            margin="normal"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             required
           />
-          <button type="submit" disabled={loading}>
+
+          <Button
+            fullWidth
+            variant="contained"
+            sx={{ mt: 2 }}
+            type="submit"
+            disabled={loading}
+          >
             {loading ? "Logging in..." : "Login"}
-          </button>
-        </form>
-      </div>
-    </div>
+          </Button>
+        </Box>
+      </Paper>
+    </Box>
   );
 }
 
