@@ -9,7 +9,7 @@ const cameraSchema = mongoose.Schema({
         type:String,
         required:true,
     },
-    pricePerday:{
+    pricePerHour:{
         type:Number,
         required:true
     },
@@ -20,6 +20,12 @@ const cameraSchema = mongoose.Schema({
     available:{
         type:Boolean,
         default:true,
+    },
+    stock:{
+        type:Number,
+        required:true,
+        default:1,
+        min:0
     }
     
 }, { timestamps:true })

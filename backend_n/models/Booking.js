@@ -14,18 +14,30 @@ const bookingSchema = new mongoose.Schema({
     required:true
   },
 
-  startDate:{
+  startDateTime:{
     type:Date,
     required:true
   },
 
-  endDate:{
+  endDateTime:{
     type:Date,
+    required:true
+  },
+
+  totalHours:{
+    type:Number,
     required:true
   },
 
   totalPrice:{
     type:Number,
+    required:true
+  },
+
+  status:{
+    type:String,
+    enum:["active","completed","cancelled"],
+    default:"active",   // ← ensures every new booking always has status set
     required:true
   }
 
