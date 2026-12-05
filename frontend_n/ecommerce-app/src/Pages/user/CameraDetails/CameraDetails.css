@@ -1,89 +1,353 @@
-/* MAIN CONTAINER (match CameraList) */
+/* ── Page Background ── */
 .camera-details-container {
   background: linear-gradient(135deg, #021c34, #053e73);
   min-height: 100vh;
-  padding: 40px;
+  padding: 96px 20px 48px;
   display: flex;
-  justify-content: center;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+}
+
+.camera-details-wrapper {
+  width: 100%;
+  max-width: 960px;
+}
+
+.back-link-bar {
+  margin-bottom: 14px;
+  display: flex;
   align-items: center;
 }
 
-/* CARD */
+.back-link-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #e2e8f0;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.08);
+  transition: 0.2s;
+}
+
+.back-link-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+}
+
+/* ── Card (2-column Grid, flush top alignment) ── */
 .camera-details-card {
-  display: flex;
-  gap: 30px;
-  max-width: 900px;
+  display: grid;
+  grid-template-columns: 44% 56%;
   width: 100%;
-  background: white;
-  border-radius: 10px;
+  background: #ffffff;
+  border-radius: 16px;
   overflow: hidden;
-  border: 1px solid #ddd;
-  transition: transform 0.3s, box-shadow 0.3s;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
 }
 
-/* HOVER SAME AS LIST */
-.camera-details-card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 8px 18px rgba(0,0,0,0.15);
+/* ── Left Media Pane ── */
+.camera-details-media {
+  background: #f1f5f9;
+  position: relative;
+  min-height: 360px;
+  height: 100%;
 }
 
-/* IMAGE */
-.camera-details-card img {
-  width: 50%;
-  height: 300px;
+.camera-details-media img {
+  width: 100%;
+  height: 100%;
   object-fit: cover;
+  display: block;
 }
 
-/* INFO */
+/* ── Right Info Panel ── */
 .camera-info {
-  padding: 25px;
-  flex: 1;
+  padding: 28px 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
   text-align: left;
 }
 
-/* TITLE */
+.camera-info-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.camera-brand-eyebrow {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: #0369a1;
+  background: #e0f2fe;
+  padding: 4px 10px;
+  border-radius: 6px;
+}
+
 .camera-info h2 {
   font-size: 26px;
-  margin-bottom: 15px;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0;
+  line-height: 1.25;
 }
 
-/* TEXT */
-.camera-info p {
-  margin: 8px 0;
-  color: #555;
+.camera-description {
+  color: #475569;
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 0;
 }
 
-/* BUTTON */
-.camera-info button {
-  margin-top: 20px;
-  padding: 10px 20px;
+/* ── Structured Specs & Rates Grid ── */
+.camera-specs-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.spec-box {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.spec-label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: #64748b;
+}
+
+.spec-value {
+  font-size: 15px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+/* ── Stock Status ── */
+.stock-status {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.stock-ok {
+  background: #dcfce7;
+  color: #166534;
+}
+.stock-low {
+  background: #fef9c3;
+  color: #854d0e;
+}
+.stock-out {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+/* ── Book Button ── */
+.book-btn {
+  margin-top: 6px;
+  padding: 12px 26px;
   background: #ff7a00;
   border: none;
   color: white;
-  border-radius: 5px;
+  border-radius: 10px;
   cursor: pointer;
-  transition: 0.3s;
+  font-size: 15px;
+  font-weight: 700;
+  transition: 0.25s;
+  width: 100%;
 }
 
-.camera-info button:hover {
-  background: #e96a00;
+.book-btn:hover:not(:disabled) {
+  background: #e56700;
+}
+.book-btn:disabled {
+  background: #94a3b8;
+  cursor: not-allowed;
 }
 
-/* LOADING */
-.loading {
-  margin-top: 120px;
-  text-align: center;
+/* ── Booking Form ── */
+.booking-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 4px;
+  padding: 16px;
+  background: #f8fafc;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+}
+
+.booking-form label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #374151;
+  margin-bottom: -4px;
+}
+
+.booking-form input[type="datetime-local"],
+.booking-form input[type="number"],
+.booking-form textarea {
+  padding: 9px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  font-size: 14px;
+  color: #1e293b;
+  background: white;
+  width: 100%;
+  box-sizing: border-box;
+  font-family: inherit;
+}
+
+.booking-form input:focus,
+.booking-form textarea:focus {
+  outline: none;
+  border-color: #1f4068;
+  box-shadow: 0 0 0 3px rgba(31, 64, 104, 0.1);
+}
+
+/* ── Price Estimate ── */
+.price-estimate {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 13px;
+  color: #475569;
+  background: #eff6ff;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #bfdbfe;
+}
+
+.price-estimate strong {
+  font-size: 16px;
+  color: #1f4068;
+  font-weight: 700;
+}
+
+/* ── Availability Message ── */
+.avail-msg {
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.avail-msg.success {
+  background: #dcfce7;
+  color: #166534;
+  border-left: 4px solid #22c55e;
+}
+
+.avail-msg.error {
+  background: #fee2e2;
+  color: #991b1b;
+  border-left: 4px solid #ef4444;
+}
+
+/* ── Action Buttons ── */
+.booking-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.check-btn,
+.confirm-btn,
+.booking-actions .cancel-btn {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+  width: 100%;
+}
+
+.check-btn {
+  background: #1f4068;
   color: white;
 }
+.check-btn:hover:not(:disabled) {
+  background: #162447;
+}
+.check-btn:disabled {
+  background: #94a3b8;
+  cursor: not-allowed;
+}
 
-/* RESPONSIVE */
+.confirm-btn {
+  background: #16a34a;
+  color: white;
+}
+.confirm-btn:hover:not(:disabled) {
+  background: #15803d;
+}
+.confirm-btn:disabled {
+  background: #94a3b8;
+  cursor: not-allowed;
+}
+
+.booking-actions .cancel-btn {
+  background: #e2e8f0;
+  color: #374151;
+}
+.booking-actions .cancel-btn:hover {
+  background: #cbd5e1;
+}
+
+/* ── Loading ── */
+.loading {
+  padding-top: 140px;
+  text-align: center;
+  color: white;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #021c34, #053e73);
+  margin: 0;
+}
+
+/* ── Responsive ── */
 @media (max-width: 768px) {
-  .camera-details-card {
-    flex-direction: column;
+  .camera-details-container {
+    padding: 84px 14px 32px;
   }
 
-  .camera-details-card img {
-    width: 100%;
-    height: 220px;
+  .camera-details-card {
+    grid-template-columns: 1fr;
+  }
+
+  .camera-details-media {
+    min-height: 240px;
+    max-height: 280px;
+  }
+
+  .camera-info {
+    padding: 20px 18px;
   }
 }

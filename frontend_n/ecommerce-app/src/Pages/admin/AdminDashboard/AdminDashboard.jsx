@@ -1,90 +1,64 @@
 import React from "react";
-import { Link, Outlet, useNavigate } from "react-router-dom";
+import { NavLink, Link, Outlet, useNavigate } from "react-router-dom";
+import { useAuth } from "../../../Context/AuthContext";
 import "./AdminDashboard.css";
-import { useEffect, useState } from "react";
-import axios from "axios";
-
 
 function AdminDashboard() {
-
   const navigate = useNavigate();
+  const { logout } = useAuth();
 
-  const [cameraCount, setCameraCount] = useState(0);
-
-    useEffect(() => {
-    getCounts();
-  }, []);
-
-  const logout = () => {
-    localStorage.removeItem("token");
-    localStorage.removeItem("role");
+  const handleLogout = () => {
+    logout();
     navigate("/");
   };
 
-  const getCounts = async () => {
-    try {
-
-      const cameras = await axios.get("http://localhost:5000/api/cameras");
-      setCameraCount(cameras.data.length);
-    }
-    catch (error) {
-      console.log(error);
-    }
-  };
-
   return (
-
     <div className="admin-layout">
-
-      {/* Sidebar */}
-
-      <div className="sidebar">
-
+      <aside className="sidebar">
         <h2 className="logo">LensLease</h2>
 
-        <ul>
+        <nav>
+          <NavLink
+            to="/admin-dashboard"
+            end
+            className={({ isActive }) =>
+              `sidebar-link ${isActive ? "active" : ""}`
+            }
+          >
+            Dashboard
+          </NavLink>
+          <NavLink
+            to="/admin/camera"
+            className={({ isActive }) =>
+              `sidebar-link ${isActive ? "active" : ""}`
+            }
+          >
+            Manage Cameras
+          </NavLink>
+          <NavLink
+            to="/admin/bookings"
+            className={({ isActive }) =>
+              `sidebar-link ${isActive ? "active" : ""}`
+            }
+          >
+            Manage Bookings
+          </NavLink>
+        </nav>
 
-          <li>
-            <Link to="/admin-dashboard">Dashboard</Link>
-          </li>
-
-          <li>
-            <Link to="/admin/camera">Cameras</Link>
-          </li>
-
-          <li>
-            <button onClick={logout} className="logout-btn">
-              Logout
-            </button>
-          </li>
-
-        </ul>
-
-      </div>
-
-
-      {/* Main Content */}
-
-      <div className="admin-main">
-
-        <h1>Admin Dashboard</h1>
-
-        <div className="dashboard-cards">
-
-          <div className="card">
-            <h3>Total Cameras</h3>
-            <p>{cameraCount}</p>
-          </div>
-
+        <div className="sidebar-footer">
+          <Link to="/cameras" className="sidebar-link">
+            View Storefront
+          </Link>
+          <button onClick={handleLogout} className="logout-btn">
+            Logout
+          </button>
         </div>
+      </aside>
 
-        {/* Nested Pages */}
+      <main className="admin-main">
         <Outlet />
-
-      </div>
-
+      </main>
     </div>
-
   );
 }
 

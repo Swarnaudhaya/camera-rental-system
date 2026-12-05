@@ -1,45 +1,37 @@
 import React, { useState } from "react";
-import {
-  Box,
-  TextField,
-  Button,
-  Typography,
-  Paper
-} from "@mui/material";
-import { useNavigate } from "react-router-dom";
-import axios from "axios";
+import { Box, TextField, Button, Typography, Paper, Alert } from "@mui/material";
+import { useNavigate, Link } from "react-router-dom";
+import api from "../../../api/axios";
+import { useAuth } from "../../../Context/AuthContext";
 
 function AdminLogin() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
   const navigate = useNavigate();
+  const { login } = useAuth();
 
   const handleClick = async (e) => {
     e.preventDefault();
+    setError("");
     setLoading(true);
 
     try {
-      const res = await axios.post(
-        "http://localhost:5000/api/auth/login",
-        { email, password }
-      );
+      const res = await api.post("/auth/login", { email, password });
+      const { role, token, user } = res.data;
 
-      const { role, token, message } = res.data;
-
-      localStorage.setItem("token", token);
-      localStorage.setItem("role", role);
-
-      alert(message);
-
-      if (role === "admin") {
-        navigate("/admin-dashboard");
-      } else {
-        navigate("/camera");
+      if (role !== "admin") {
+        setError("Access denied. This account does not have admin privileges.");
+        setLoading(false);
+        return;
       }
-    } catch (error) {
-      alert(error.response?.data?.message || "Login Failed");
+
+      login({ token, role, user });
+      navigate("/admin-dashboard", { replace: true });
+    } catch (err) {
+      setError(err.response?.data?.message || "Login Failed");
     } finally {
       setLoading(false);
     }
@@ -48,25 +40,47 @@ function AdminLogin() {
   return (
     <Box
       sx={{
-        height: "100vh",
+        minHeight: "100vh",
         background: "linear-gradient(135deg, #0b2545, #1b3a70)",
         display: "flex",
         justifyContent: "center",
-        alignItems: "center"
+        alignItems: "center",
+        px: 2,
       }}
     >
       <Paper
         elevation={6}
         sx={{
-          width: 300, 
-          p: 6,
+          width: "100%",
+          maxWidth: 380,
+          p: 4,
           borderRadius: 3,
-          textAlign: "center"
+          textAlign: "center",
         }}
       >
-        <Typography variant="h6" mb={2} fontWeight="bold">
+        <Typography
+          component={Link}
+          to="/"
+          sx={{
+            display: "inline-block",
+            textDecoration: "none",
+            fontWeight: 700,
+            color: "#1976d2",
+            mb: 1,
+          }}
+        >
+          LensLease
+        </Typography>
+
+        <Typography variant="h5" mb={2} fontWeight="bold">
           Admin Login
         </Typography>
+
+        {error && (
+          <Alert severity="error" sx={{ mb: 2, textAlign: "left" }}>
+            {error}
+          </Alert>
+        )}
 
         <Box component="form" onSubmit={handleClick}>
           <TextField

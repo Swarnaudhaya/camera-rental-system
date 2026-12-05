@@ -1,107 +1,234 @@
 .admin-container {
-  max-width: 1000px;
-  margin: 50px auto;
-  padding: 20px;
-  font-family: Arial, sans-serif;
+  max-width: 1140px;
+  margin: 0 auto;
 }
 
-h2 {
-  text-align: center;
-  color: #162447;
-  margin-bottom: 30px;
+.admin-container h2 {
+  color: #0f172a;
+  margin: 0 0 22px;
+  font-size: 26px;
 }
 
-/* Camera Form */
+/* ── Form ── */
 .camera-form {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 15px;
-  margin-bottom: 40px;
-  justify-content: center;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 14px;
+  margin-bottom: 32px;
+  background: #ffffff;
+  padding: 22px;
+  border-radius: 14px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
 }
 
 .camera-form input,
-.camera-form button {
-  padding: 10px;
+.camera-form select,
+.camera-form textarea {
+  padding: 10px 12px;
   border-radius: 8px;
-  border: 1px solid #ccc;
+  border: 1px solid #cbd5e1;
   font-size: 14px;
+  width: 100%;
+  box-sizing: border-box;
+  font-family: inherit;
+  background: #fff;
 }
 
-.camera-form input[type="file"] {
+.camera-form textarea {
+  grid-column: 1 / -1;
+  resize: vertical;
+}
+
+.camera-form input:focus,
+.camera-form select:focus,
+.camera-form textarea:focus {
+  outline: none;
+  border-color: #1f4068;
+  box-shadow: 0 0 0 3px rgba(31, 64, 104, 0.1);
+}
+
+/* Available toggle */
+.available-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  color: #334155;
+}
+
+.available-toggle input[type="checkbox"] {
+  width: 17px;
+  height: 17px;
+  cursor: pointer;
+  accent-color: #1f4068;
+}
+
+/* Form buttons */
+.form-buttons {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 10px;
+  justify-content: flex-start;
+}
+
+.form-buttons button {
+  padding: 10px 24px;
+  border-radius: 8px;
   border: none;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.25s;
 }
 
-.camera-form button {
+.form-buttons button[type="submit"] {
   background-color: #1f4068;
   color: #fff;
-  border: none;
-  cursor: pointer;
-  transition: 0.3s;
 }
 
-.camera-form button:hover {
+.form-buttons button[type="submit"]:hover {
   background-color: #162447;
 }
 
-/* Camera Grid */
-.camera-grid {
+.form-buttons .cancel-btn {
+  background-color: #94a3b8;
+  color: white;
+}
+
+.form-buttons .cancel-btn:hover {
+  background-color: #64748b;
+}
+
+/* ── Camera Grid (4 per row on desktop) ── */
+.admin-container .camera-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 20px;
 }
 
-.camera-card {
-  background-color: #f2f2f2;
-  padding: 15px;
-  border-radius: 12px;
-  text-align: center;
-  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+@media (max-width: 1120px) {
+  .admin-container .camera-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 
-.camera-card img {
+@media (max-width: 820px) {
+  .admin-container .camera-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 540px) {
+  .admin-container .camera-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── Camera Card ── */
+.admin-container .camera-card {
+  background-color: #fff;
+  padding: 14px;
+  border-radius: 12px;
+  text-align: left;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+  border: 1px solid #e2e8f0;
+  display: flex;
+  flex-direction: column;
+}
+
+.admin-container .camera-card img {
   width: 100%;
-  height: 150px;
+  height: 155px;
   object-fit: cover;
   border-radius: 8px;
   margin-bottom: 10px;
+  display: block;
 }
 
-.camera-card h3 {
-  margin: 5px 0;
-  color: #162447;
+.admin-container .camera-card h3 {
+  margin: 4px 0;
+  font-size: 16px;
+  color: #0f172a;
 }
 
-.camera-card p {
+.admin-container .camera-card p {
   margin: 2px 0;
-  color: #333;
+  color: #475569;
+  font-size: 13px;
 }
 
-.camera-card button {
-  margin: 8px 5px 0 5px;
+.stock-count {
+  font-size: 13px;
+  color: #475569;
+}
+
+/* ── Stock Badge ── */
+.admin-container .stock-badge {
+  position: static;
+  display: inline-block;
+  width: fit-content;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  margin-bottom: 8px;
+  box-shadow: none;
+}
+
+.badge-in {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.badge-low {
+  background: #fef9c3;
+  color: #854d0e;
+}
+
+.badge-out {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+/* ── Card Buttons ── */
+.card-buttons {
+  display: flex;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 12px;
+}
+
+.edit-btn,
+.delete-btn {
+  flex: 1;
   padding: 8px 12px;
   border: none;
   border-radius: 8px;
   cursor: pointer;
   font-size: 13px;
+  font-weight: 600;
+  transition: 0.2s;
 }
 
-/* Edit Button */
-.camera-card button:first-of-type {
+.edit-btn {
   background-color: #1f4068;
   color: white;
 }
 
-.camera-card button:first-of-type:hover {
+.edit-btn:hover {
   background-color: #162447;
 }
 
-/* Delete Button */
-.camera-card button:last-of-type {
-  background-color: #ff4d4d;
+.delete-btn {
+  background-color: #ef4444;
   color: white;
 }
 
-.camera-card button:last-of-type:hover {
-  background-color: #cc0000;
+.delete-btn:hover {
+  background-color: #b91c1c;
 }

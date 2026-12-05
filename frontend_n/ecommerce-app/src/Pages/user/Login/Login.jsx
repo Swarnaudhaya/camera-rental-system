@@ -1,54 +1,72 @@
 import React, { useState } from "react";
-import { Box, Typography, Button, TextField, Paper } from "@mui/material";
-import { useNavigate } from "react-router-dom";
-import axios from "axios";
+import {
+  Box,
+  Typography,
+  Button,
+  TextField,
+  Paper,
+  Alert,
+  InputAdornment,
+  IconButton,
+} from "@mui/material";
+import Visibility from "@mui/icons-material/Visibility";
+import VisibilityOff from "@mui/icons-material/VisibilityOff";
+import { useNavigate, useLocation, Link } from "react-router-dom";
+import api from "../../../api/axios";
+import { useAuth } from "../../../Context/AuthContext";
 import "./Login.css";
 
 function Login() {
-
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
 
   const navigate = useNavigate();
+  const location = useLocation();
+  const { login } = useAuth();
+
+  const redirectTo = location.state?.from || "/";
 
   const handleLogin = async (e) => {
     e.preventDefault();
+    setError("");
 
+    if (!email.trim() || !password) {
+      setError("Please enter both email and password.");
+      return;
+    }
+
+    setLoading(true);
     try {
+      const res = await api.post("/auth/login", { email, password });
 
-      const res = await axios.post(
-        "http://localhost:5000/api/auth/login",
-        { email, password }
-      );
+      login({
+        token: res.data.token,
+        role: res.data.role,
+        user: res.data.user,
+      });
 
-      localStorage.setItem("token", res.data.token);
-      localStorage.setItem("role", res.data.role);
-
-      alert(res.data.message);
-
-      setEmail("");
-      setPassword("");
-
-      navigate("/");
-
-    } catch (error) {
-
-      if (error.response) {
-        alert(error.response.data.message);
-      } else {
-        alert("Something went wrong");
-      }
-
+      navigate(res.data.role === "admin" ? "/admin-dashboard" : redirectTo, {
+        replace: true,
+      });
+    } catch (err) {
+      setError(err.response?.data?.message || "Something went wrong. Please try again.");
+    } finally {
+      setLoading(false);
     }
   };
 
   return (
-
     <Box className="login-page">
-
       <Paper elevation={8} className="login-box">
-
-        <Typography className="brand">
+        <Typography
+          component={Link}
+          to="/"
+          className="brand"
+          sx={{ textDecoration: "none", display: "inline-block" }}
+        >
           LensLease
         </Typography>
 
@@ -56,42 +74,65 @@ function Login() {
           Welcome Back
         </Typography>
 
-        <Typography className="login-subtitle">
-          Login to continue
-        </Typography>
+        <Typography className="login-subtitle">Login to continue</Typography>
+
+        {error && (
+          <Alert severity="error" sx={{ mb: 2, textAlign: "left" }}>
+            {error}
+          </Alert>
+        )}
 
         <form onSubmit={handleLogin} className="login-form">
+          <TextField
+            label="Email"
+            type="email"
+            variant="outlined"
+            size="small"
+            fullWidth
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            required
+          />
 
           <TextField
-  label="Email"
-  variant="outlined"
-  size="small"
-  fullWidth
-  value={email}
-  onChange={(e)=>setEmail(e.target.value)}
-/>
-
-<TextField
-  label="Password"
-  type="password"
-  variant="outlined"
-  size="small"
-  fullWidth
-  value={password}
-  onChange={(e)=>setPassword(e.target.value)}
-/>
+            label="Password"
+            type={showPassword ? "text" : "password"}
+            variant="outlined"
+            size="small"
+            fullWidth
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            required
+            slotProps={{
+              input: {
+                endAdornment: (
+                  <InputAdornment position="end">
+                    <IconButton
+                      onClick={() => setShowPassword((prev) => !prev)}
+                      edge="end"
+                      size="small"
+                      aria-label="toggle password visibility"
+                    >
+                      {showPassword ? <VisibilityOff /> : <Visibility />}
+                    </IconButton>
+                  </InputAdornment>
+                ),
+              },
+            }}
+          />
 
           <Button
             type="submit"
             variant="contained"
             className="login-btn"
             fullWidth
+            disabled={loading}
           >
-            Login
+            {loading ? "Logging in..." : "Login"}
           </Button>
 
           <Typography className="register-text">
-            Don't have an account?
+            Don&apos;t have an account?
           </Typography>
 
           <Button
@@ -101,11 +142,8 @@ function Login() {
           >
             Register
           </Button>
-
         </form>
-
       </Paper>
-
     </Box>
   );
 }
